@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the same dynamically loaded preview API Chicago uses, without opening a UI."""
+"""Exercise the same dynamically loaded preview API Code Beige uses, without opening a UI."""
 import argparse
 import ctypes as c
 import os

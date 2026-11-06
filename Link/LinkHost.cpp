@@ -41,15 +41,11 @@ const unsigned short kPort = 6800;
 // the build date, so Code Beige can tell which copy a Mac runs.
 const char* kVersion = "19";
 const unsigned char kOldName[] = "\pBeige Link (old)";
-// What copies before version 18 (Chicago Link) renamed themselves to while updating.
-const unsigned char kLegacyOldName[] = "\pChicago Link (old)";
 
-// Deletes the copy an update renamed out of the way, under either name. True
-// while one is still quitting, so idle() tries again.
+// Deletes the copy an update renamed out of the way. True while it's still
+// quitting, so idle() tries again.
 static bool deleteOldCopies(short vRefNum, long parID) {
-    bool busy = HDelete(vRefNum, parID, kOldName) == fBsyErr;
-    if (HDelete(vRefNum, parID, kLegacyOldName) == fBsyErr) busy = true;
-    return busy;
+    return HDelete(vRefNum, parID, kOldName) == fBsyErr;
 }
 const unsigned char kBuildsFolder[] = "\pBeige Builds";
 const unsigned char kLogFile[] = "\pserial_debug.log";
@@ -237,16 +233,16 @@ void fetchRow(const LinkScreenInfo& screen, short row, unsigned char* into, long
 // MARK: Interrupt time
 //
 // An app tracking the mouse (a menu, a window or icon being dragged) loops
-// without yielding until the button comes up, so Chicago Link gets no time.
+// without yielding until the button comes up, so Beige Link gets no time.
 // MOUS messages are applied in MacTCP's completion routine as they arrive,
 // and a Time Manager task watches for the event loop going quiet; then a
-// deferred task sends frames and answers screenshots, so Chicago sees the
+// deferred task sends frames and answers screenshots, so Code Beige sees the
 // menu that's open. Nothing here may allocate memory.
 
 LinkHost* gHost = nullptr;
 volatile bool gYielded = false;
 volatile unsigned long gYieldedAt = 0;
-// The button as MOUS left it, and when Chicago last said anything about it.
+// The button as MOUS left it, and when Code Beige last said anything about it.
 volatile bool gHeld = false;
 volatile unsigned long gLastMouse = 0;
 // Screenshots asked for, answered, and answered at interrupt time (whose
@@ -258,7 +254,7 @@ volatile unsigned short gShotsAnswered = 0;
 volatile unsigned short gShotsAnsweredEarly = 0;
 volatile bool gShotMono = false;
 
-// After this long without hearing about a held button, let it go: Chicago
+// After this long without hearing about a held button, let it go: Code Beige
 // repeats where the pointer is every second while the button is down.
 const unsigned long kHeldTimeout = 300;
 // The event loop counts as stuck once it's been away this long.
@@ -319,7 +315,7 @@ void LinkHost::yielding(bool yielded) {
 // which apps tracking the press read.
 void LinkHost::interruptMessage(uint32_t type, const unsigned char* p, size_t length) {
     if (type == 0) {
-        // Chicago went away: don't leave the button down.
+        // Code Beige went away: don't leave the button down.
         releaseButton();
         return;
     }
@@ -364,7 +360,7 @@ void LinkHost::frameTaskFired() {
 }
 
 bool LinkHost::start() {
-    // The builds folder sits beside Chicago Link.
+    // The builds folder sits beside Beige Link.
     ProcessSerialNumber self = {0, kCurrentProcess};
     FSSpec me;
     ProcessInfoRec info;
@@ -619,7 +615,7 @@ void LinkHost::hello() {
         std::snprintf(line, sizeof line, "\nram=%ld", value);
         info += line;
     }
-    // Chicago Link's own memory: its partition and what's left in it, and
+    // Beige Link's own memory: its partition and what's left in it, and
     // what the Mac has free outside every app.
     ProcessSerialNumber self = {0, kCurrentProcess};
     ProcessInfoRec process;
@@ -837,7 +833,7 @@ void LinkHost::launch(const std::vector<char>& p) {
     reply(fourCC("OKAY"), "");
 }
 
-// Where an alias to Chicago Link goes so it opens when the Mac starts up.
+// Where an alias to Beige Link goes so it opens when the Mac starts up.
 bool LinkHost::startupAlias(FSSpec& alias) {
     short vRefNum = 0;
     long dirID = 0;
@@ -847,7 +843,7 @@ bool LinkHost::startupAlias(FSSpec& alias) {
 }
 
 // STRT: an alias to this copy in the Startup Items folder, or none, so the
-// Mac (an emulator, say) has Chicago Link whenever it starts.
+// Mac (an emulator, say) has Beige Link whenever it starts.
 void LinkHost::startAtBoot(bool on) {
     FSSpec alias;
     if (!mSelf.name[0] || !startupAlias(alias)) {
@@ -1005,11 +1001,11 @@ void LinkHost::pollLaunched() {
     mNote("The app quit.");
 }
 
-// MARK: - Updating Chicago Link
+// MARK: - Updating Beige Link
 
 // Replaces this app with a copy Code Beige sent to Beige Builds. A running
 // app's file can't be deleted, but it can be renamed: this one becomes
-// "Chicago Link (old)", the new copy moves into its place under its name,
+// "Beige Link (old)", the new copy moves into its place under its name,
 // launches, and this one quits. The new one listens once the port is free,
 // and deletes the old copy when it starts. On a Mac without room for both,
 // this one quits first and the Finder opens the new one.
@@ -1061,7 +1057,7 @@ void LinkHost::update(const std::vector<char>& p) {
         return;
     }
     if (err != noErr) {
-        // Put this copy back, so the Mac still has a working Chicago Link.
+        // Put this copy back, so the Mac still has a working Beige Link.
         HDelete(mSelf.vRefNum, mSelf.parID, mSelf.name);
         HRename(mSelf.vRefNum, mSelf.parID, kOldName, mSelf.name);
         std::snprintf(text, sizeof text, "The update didn't start (error %d); kept this copy.", err);
@@ -1446,7 +1442,7 @@ void LinkHost::click(const std::vector<char>& p) {
 
 // MARK: - The clipboard
 
-// Text from Chicago's Mac, so ⌘V pastes it here. Apps built with the Classic
+// Text from Code Beige's Mac, so ⌘V pastes it here. Apps built with the Classic
 // SDK read the clipboard as they paste (TEFromScrap); others read it when
 // they next come to the front.
 void LinkHost::putClipboard(const std::vector<char>& p) {
@@ -1511,7 +1507,7 @@ void LinkHost::pollInput() {
     }
     if (done) mInput.erase(mInput.begin(), mInput.begin() + done);
     // The reply waits until the clicks and keys are in, so a screenshot
-    // Chicago takes next shows their result.
+    // Code Beige takes next shows their result.
     if (mInputPending && mInput.empty()) {
         mInputPending = false;
         reply(fourCC("OKAY"), "");

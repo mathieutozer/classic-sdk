@@ -1,7 +1,7 @@
 /*
  * SnapshotRunner.cpp - classic-snapshot: snapshot tests over the native preview.
  *
- * Loads an app's preview library (the one Chicago's preview pane loads), plays
+ * Loads an app's preview library (the one Code Beige's preview pane loads), plays
  * a scene script against it through the same C API, and compares the screens
  * it asks for with reference PNGs.
  *
@@ -32,7 +32,7 @@
  *   type TEXT           the rest of the line, a key at a time
  *   resize W H
  *   origin X Y          ignored here: where the window's content is on a
- *                       Mac's screen, for scripts/emulator-scene.py in Chicago
+ *                       Mac's screen, for scripts/emulator-scene.py in Code Beige
  *   ignore X Y W H      leave this area out of the snapshots that follow:
  *                       something that changes on its own on a real Mac (an
  *                       animation, a clock), which emulator scores skip
@@ -279,7 +279,7 @@ struct Run {
     screen.rgba.assign(pixels, pixels + static_cast<size_t>(width) * height * 4);
   }
 
-  // One turn of the host's loop, as Chicago's preview pane runs it: let the
+  // One turn of the host's loop, as Code Beige's preview pane runs it: let the
   // app's threads have the Mac for a moment, then draw if it asked to. Each
   // turn is a tick on the virtual clock, so time moves with the scene, not
   // with how fast the machine is.

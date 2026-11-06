@@ -44,7 +44,7 @@ struct WindowInfo {
     int width = 400;
     int height = 300;
     short contentViewResID = 128;
-    // documentProc, or movableDBoxProc for a window Chicago calls a dialog.
+    // documentProc, or movableDBoxProc for a window Code Beige calls a dialog.
     // Pass it to ClassicWindow.
     short procID = 0;
 };
@@ -54,7 +54,7 @@ struct WindowInfo {
 WindowInfo LoadWindowInfoFromResource(short resID);
 
 /// Find the first view under `root`, depth first, whose action ID is
-/// `actionId`: the tag a view is given in Chicago so code can reach it.
+/// `actionId`: the tag a view is given in Code Beige so code can reach it.
 /// Returns nullptr if there is none.
 View* FindView(const ViewPtr& root, const std::string& actionId);
 

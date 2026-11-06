@@ -2,7 +2,7 @@
 
 A C++ SDK for building Classic Macintosh (System 7-era, 68k) applications with
 [Retro68](https://github.com/autc04/Retro68). It is the runtime behind
-[Code Beige](https://github.com/mathieutozer/chicago), a macOS editor for designing
+[Code Beige](https://github.com/mathieutozer/codebeige), a macOS editor for designing
 Classic Mac menus, windows and views.
 
 - **ClassicUI**: a SwiftUI-inspired declarative view framework with

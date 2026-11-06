@@ -1,7 +1,7 @@
 #pragma once
 
 /*
- * LinkHost - what Chicago can ask this Mac to do over a LinkServer
+ * LinkHost - what Code Beige can ask this Mac to do over a LinkServer
  * connection: take an app, quit and launch it, list processes, pass on the
  * app's debug log, send the screen, click or type, and look after its
  * files. See PROTOCOL.md.

@@ -6,7 +6,7 @@ preview (the real app and SDK code compiled against the Toolbox stand-in in
 
 ## Where things stand
 
-- Chicago's Swift code has test targets (ChicagoKit, ClassicRendering,
+- Code Beige's Swift code has test targets (BeigeKit, ClassicRendering,
   GraphQLEditor, ViewEditor).
 - The SDK has no suite: only the hand-run `Preview/test_preview.cpp`, an engine
   test over the `cp_*` C API with `countNonWhitePixels`/`countChangedPixels`.
@@ -24,7 +24,7 @@ preview (the real app and SDK code compiled against the Toolbox stand-in in
    with reference PNGs; a record mode refreshes references after a deliberate
    change. Adding a component to the Gallery gives it a test.
 3. **Emulator fidelity**: render the same Gallery scenes in BasiliskII (via
-   Chicago's MCP `emulator_screenshot`) and in the preview at the same size,
+   Code Beige's MCP `emulator_screenshot`) and in the preview at the same size,
    diff pixel by pixel, keep a match percentage per component. Fails if a
    score drops. Needs the emulator and the user's ROM, so it runs on demand.
    This is the measuring stick for the pixel-perfect preview work.
@@ -36,7 +36,7 @@ preview (the real app and SDK code compiled against the Toolbox stand-in in
    server's replies once and serves them from files afterwards, so flows are
    offline and repeatable. Never record the Notion token into fixtures.
 
-Later: on-device smoke tests through Chicago's MCP (build, run, screenshot on
+Later: on-device smoke tests through Code Beige's MCP (build, run, screenshot on
 the emulator or the Chonky kit, compare).
 
 ## Order
@@ -67,13 +67,13 @@ the emulator or the Chonky kit, compare).
   - Virtual clock: `cp_set_ticks` (engine) → `ClassicPreviewSetTicks`
     (ToolboxStubs `TickCount`). The runner steps it one tick per idle turn,
     so animations are identical every run (verified 3/3 on Gallery).
-  - Font: `CLASSIC_SDK_PREVIEW_FONT` cache var, defaulting to Chicago's
-    `Package/ChicagoKit/Sources/ClassicRendering/Resources/ChicagoFLF.ttf`.
+  - Font: `CLASSIC_SDK_PREVIEW_FONT` cache var, defaulting to Code Beige's
+    `Package/BeigeKit/Sources/ClassicRendering/Resources/ChicagoFLF.ttf`.
 - [x] 2. Gallery snapshots + emulator diff (2026-11-03)
   - `Samples/Gallery/Tests/gallery.scene` (initial, checkbox-off, typed)
     passes under ctest.
-  - The test emulator (Chicago's `scripts/emulator-scene.py`): a second,
-    windowless BasiliskII in `~/.chicago/test-machine` at 1024×768, booting
+  - The test emulator (Code Beige's `scripts/emulator-scene.py`): a second,
+    windowless BasiliskII in `~/.codebeige/test-machine` at 1024×768, booting
     from an APFS clone (`cp -c`) of a golden clone of the system disk (booted
     once and shut down cleanly, so no improper-shutdown alert). It keeps
     running between runs (a warm run is ~25s); `--fresh` reboots, `--stop`
@@ -87,7 +87,7 @@ the emulator or the Chonky kit, compare).
     animate on their own on the Mac (both runners honour it).
   - One command: `scripts/fidelity.sh` (builds Gallery both ways, runs the
     preview tests, then the emulator scene). Outputs go to
-    `Samples/Gallery/build-chicago-preview/Fidelity/gallery/`.
+    `Samples/Gallery/build-beige-preview/Fidelity/gallery/`.
   - Baseline: **initial 87.53%, checkbox-off 87.49%, typed 87.43%**.
     The earlier 84% was at 480×270, where ClassicWindow clamps the window
     to 448×202, so the layouts differed.
@@ -102,10 +102,10 @@ the emulator or the Chonky kit, compare).
     System 7 B&W one on 1-bit screens): same code on the Mac and preview.
   - Previews whose root view has no window get one (popup menu and text
     field draw); ovals; text clipped; Gallery's preview runs its main.cpp.
-  - The Mac's fonts: Chicago's `scripts/extract-mac-fonts.py` reads the HFS
+  - The Mac's fonts: Code Beige's `scripts/extract-mac-fonts.py` reads the HFS
     system disk (Apple partition map, catalog and extents-overflow B-trees)
     and the ROM's resource list, and writes every FOND/NFNT/FONT and the
-    TrueType fonts that fit to `~/.chicago/fonts/Mac Fonts.rsrc` (never
+    TrueType fonts that fit to `~/.codebeige/fonts/Mac Fonts.rsrc` (never
     shipped). Fonts-folder suitcases win over the System file, the ROM is
     last. `Tests/ToolboxShim/MacFonts.cpp` draws QuickDraw text from those
     bitmap strikes (offset/width tables, bold smear, underline) and measures
@@ -122,8 +122,8 @@ the emulator or the Chonky kit, compare).
   - Style widths come from each FOND: flag bit 13 means the classic whole
     pixels (bold +1, extend +1, condense -1), else the style-property table
     in 4.12 fractions of the size (Charcoal: 0; Times/Helvetica bold: 1/12).
-  - Chicago's preview pane calls `cp_set_mac_fonts` with
-    `~/.chicago/fonts/Mac Fonts.rsrc` when it exists.
+  - Code Beige's preview pane calls `cp_set_mac_fonts` with
+    `~/.codebeige/fonts/Mac Fonts.rsrc` when it exists.
   - Scores: 87.5% → 89.9% (controls, window) → 92.5% (bitmap fonts) →
     98.7% (TrueType, style widths).
   - Interactivity (Mathieu: buttons didn't register, no typing):
@@ -145,7 +145,7 @@ the emulator or the Chonky kit, compare).
     - The session's keys go through ClassicWindow's chain (BlockEditor
       included; Return/Escape press the default/Cancel button); text
       views get windowActivated when the session sees their window.
-    - Chicago's preview view maps macOS keys to the Mac's: Delete is
+    - Code Beige's preview view maps macOS keys to the Mac's: Delete is
       backspace (8), fn-Delete 0x7F, arrows 0x1C-0x1F, Home/End/Page
       keys, Mac OS Roman for the rest.
     - Gallery's scene presses a button and types into the text field;
@@ -154,13 +154,13 @@ the emulator or the Chonky kit, compare).
   - Star Wars redesign (2026-11-03): built from Classic.pen's design with a
     container backdrop/background (children erase to it) and TextView::color;
     fidelity of the redesigned app vs its preview: 99.9% (after a click).
-    Found on the way: classicui2rez and Chicago's CUIvEncoder dropped a
+    Found on the way: classicui2rez and Code Beige's CUIvEncoder dropped a
     list's rowHeight (fixed: it rides in the spacing slot); the GraphQL
     codegen treated a connection's scalar totalCount as a cache-key list and
-    declared [String] as vector<optional<string>> (both fixed, in Chicago
-    and Tools/GraphQLCodegen). Pending: re-baseline Gallery once Chicago is
+    declared [String] as vector<optional<string>> (both fixed, in Code Beige
+    and Tools/GraphQLCodegen). Pending: re-baseline Gallery once Code Beige is
     rebuilt (its 68k list now gets the document's 20 px rows; the preview's
-    ResourceData.cpp comes from Chicago's own encoder). The 68k
+    ResourceData.cpp comes from Code Beige's own encoder). The 68k
     ColumnListView's first paint is offset 1 px right and down until its
     first redraw (seen in Star Wars on the emulator).
   - Still to do: move TextEditor's and ListView's scroll bars onto

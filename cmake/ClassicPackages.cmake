@@ -3,20 +3,17 @@
 # cache (~/.codebeige/packages, or CODE_BEIGE_PACKAGE_CACHE) and built by a recipe:
 # Packages/<recipe>/recipe.cmake in this SDK, or codebeige-package.cmake in the
 # package itself. Upstream sources are never modified. The products a package
-# entry lists are linked into the app. (Before the rename: CHICAGO_PACKAGE_CACHE,
-# chicago-package.cmake and a .chicago-package marker, all still honoured.)
+# entry lists are linked into the app.
 
 function(classic_sdk_fetch_package out name url revision)
   if(DEFINED ENV{CODE_BEIGE_PACKAGE_CACHE})
     set(cache "$ENV{CODE_BEIGE_PACKAGE_CACHE}")
-  elseif(DEFINED ENV{CHICAGO_PACKAGE_CACHE})
-    set(cache "$ENV{CHICAGO_PACKAGE_CACHE}")
   else()
     set(cache "$ENV{HOME}/.codebeige/packages")
   endif()
   string(SUBSTRING "${revision}" 0 12 short)
   set(dir "${cache}/${name}-${short}")
-  if(NOT EXISTS "${dir}/.codebeige-package" AND NOT EXISTS "${dir}/.chicago-package")
+  if(NOT EXISTS "${dir}/.codebeige-package")
     find_package(Git REQUIRED)
     message(STATUS "Fetching ${name} at ${short} from ${url}")
     file(REMOVE_RECURSE "${dir}.partial")
@@ -72,8 +69,6 @@ function(classic_sdk_add_packages app creator document)
       include("${CLASSIC_SDK_ROOT}/Packages/${recipe}/recipe.cmake")
     elseif(EXISTS "${PACKAGE_SOURCE_DIR}/codebeige-package.cmake")
       include("${PACKAGE_SOURCE_DIR}/codebeige-package.cmake")
-    elseif(EXISTS "${PACKAGE_SOURCE_DIR}/chicago-package.cmake")
-      include("${PACKAGE_SOURCE_DIR}/chicago-package.cmake")
     else()
       message(FATAL_ERROR "Package ${PACKAGE_NAME} has no recipe. Name one of ${CLASSIC_SDK_ROOT}/Packages, or add codebeige-package.cmake to the package.")
     endif()

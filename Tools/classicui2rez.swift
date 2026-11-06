@@ -8,7 +8,7 @@ struct AppInfo: Codable {
   var creator: String
   var preferredMemory: Int
   var minimumMemory: Int
-  /// Keeps getting time while another app is in front, like Chicago Link.
+  /// Keeps getting time while another app is in front, like Beige Link.
   var runsInBackground: Bool?
 }
 
@@ -969,7 +969,7 @@ struct IconForgeDocument: Codable {
 }
 
 // Apple's standard colour tables, 'clut' 4 and 8. Index 0 is white, the
-// last is black. Chicago's editor previews with the same tables.
+// last is black. Code Beige's editor previews with the same tables.
 let mac16Palette: [(Int, Int, Int)] = [
   0xFFFFFF, 0xFCF305, 0xFF6402, 0xDD0806, 0xF20884, 0x4600A5, 0x0000D4, 0x02ABEA,
   0x1FB714, 0x006411, 0x562C05, 0x90713A, 0xC0C0C0, 0x808080, 0x404040, 0x000000,
@@ -996,7 +996,7 @@ func generateMac256Palette() -> [(Int, Int, Int)] {
 
 let mac256Palette = generateMac256Palette()
 
-/// Weighted towards green, as the eye is; matches Chicago's previews.
+/// Weighted towards green, as the eye is; matches Code Beige's previews.
 func findNearestColor(_ r: Int, _ g: Int, _ b: Int, in palette: [(Int, Int, Int)]) -> Int {
   var minDist = Int.max
   var bestIdx = 0
@@ -1279,7 +1279,7 @@ func generateBndlFref(_ creator: String, _ resID: Int) -> [String] {
 
 // MARK: - Document Icons
 
-/// The `icons` a Chicago document carries: layers of RGBA pixels, topmost
+/// The `icons` a Code Beige document carries: layers of RGBA pixels, topmost
 /// first, for a 32x32 and optionally a 16x16.
 struct DocumentIconBitmap: Codable {
   var width: Int
@@ -1430,7 +1430,7 @@ if FileManager.default.fileExists(atPath: iconForgePath.path) {
   }
 }
 
-// Icons drawn in Chicago's editor.
+// Icons drawn in Code Beige's editor.
 if let documentIcons = try? JSONDecoder().decode(DocumentIcons.self, from: data).icons, !documentIcons.isEmpty {
   output += "\n" + generateDocumentIcons(documentIcons, creator: project.appInfo.creator).joined(separator: "\n")
 }

@@ -1,7 +1,7 @@
 #pragma once
 
 /*
- * LinkServer - one TCP connection at a time from Chicago, over MacTCP.
+ * LinkServer - one TCP connection at a time from Code Beige, over MacTCP.
  *
  * MacTCP is the oldest TCP interface, so the same code runs on System 7 with
  * MacTCP, on Mac OS 8 and 9 with Open Transport (which still answers MacTCP
@@ -9,7 +9,7 @@
  * keeps running while data moves.
  *
  * Receiving finishes at interrupt time, in MacTCP's completion routine: an
- * app tracking the mouse (a menu, a drag) doesn't yield, so Chicago Link
+ * app tracking the mouse (a menu, a drag) doesn't yield, so Beige Link
  * gets no time until the button comes up, yet the pointer has to move and
  * the button has to come up meanwhile. Each message's type and first bytes
  * go to an interrupt handler as they arrive; idle() collects the rest.
@@ -48,7 +48,7 @@ public:
     unsigned long remoteAddress() const { return mRemoteAddress; }
     unsigned short port() const { return mPort; }
 
-    // The next whole message from Chicago, if one has arrived. MOUS
+    // The next whole message from Code Beige, if one has arrived. MOUS
     // messages are handled at interrupt time and never come out here.
     bool nextMessage(Message& message);
 

@@ -3,7 +3,7 @@
  *
  * The native preview draws text the way QuickDraw does when it has the Mac's
  * fonts: the NFNT and FONT strikes their FOND families name, read from a
- * resource file of them (Chicago's scripts/extract-mac-fonts.py copies them
+ * resource file of them (Code Beige's scripts/extract-mac-fonts.py copies them
  * from the user's own system disk and ROM; they're Apple's and are never
  * shipped). Sizes no strike has fall back to the TrueType renderer.
  */

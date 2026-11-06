@@ -61,7 +61,7 @@ function(classic_sdk_link_libraries name document)
   endforeach()
 endfunction()
 
-# Applies the document's buildSettings (see Chicago's BuildSettings) to the app
+# Applies the document's buildSettings (see Code Beige's BuildSettings) to the app
 # and every Classic SDK library it may link. Unset values keep the defaults:
 # Release at -Os, exceptions and RTTI on, logging off. Flags a project adds
 # itself after classic_sdk_add_application still win.
@@ -126,9 +126,6 @@ function(classic_sdk_add_preview name)
   target_compile_definitions(${name} PRIVATE CLASSIC_PREVIEW=1)
   # The SDK libraries the app's document names, where the preview has them
   # (the generated GraphQL operations need AsyncGraphQL, for one).
-  if(NOT CODE_BEIGE_DOCUMENT AND CHICAGO_DOCUMENT)
-    set(CODE_BEIGE_DOCUMENT "${CHICAGO_DOCUMENT}")  # its name before the rename
-  endif()
   if(CODE_BEIGE_DOCUMENT AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${CODE_BEIGE_DOCUMENT}")
     set(document "${CMAKE_CURRENT_SOURCE_DIR}/${CODE_BEIGE_DOCUMENT}")
     classic_sdk_check_document_version("${document}")
@@ -145,7 +142,7 @@ function(classic_sdk_add_preview name)
   if(_generated_operations AND TARGET ClassicSDK::AsyncGraphQL)
     target_link_libraries(${name} PRIVATE ClassicSDK::AsyncGraphQL)
   endif()
-  # Only the engine's C API leaves the library. Chicago loads one preview
+  # Only the engine's C API leaves the library. Code Beige loads one preview
   # library per open project into the same process, and dyld merges the weak
   # symbols every C++ library exports (inline functions, their statics,
   # templates) across all of them: a second preview would run on the first

@@ -1,4 +1,4 @@
-# The SDK's version rules against the cases Chicago's resolvers share:
+# The SDK's version rules against the cases Code Beige's resolvers share:
 #   cmake -P Tests/Version/version_test.cmake
 include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/ClassicVersion.cmake")
 file(READ "${CMAKE_CURRENT_LIST_DIR}/cases.json" cases)

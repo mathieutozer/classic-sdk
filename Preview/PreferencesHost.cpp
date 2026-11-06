@@ -2,7 +2,7 @@
  * PreferencesHost.cpp - Preferences.h for the native preview
  *
  * The same calls as on the Mac, kept on this one: an app's settings and its
- * files ("Cache", say) in ~/Library/Application Support/Chicago/Preview/<app>/,
+ * files ("Cache", say) in ~/Library/Application Support/Code Beige/Preview/<app>/,
  * the settings one per line as key, tab, value.
  */
 
@@ -62,7 +62,7 @@ void save() {
 
 void open(const std::string& appName) {
     const char* home = std::getenv("HOME");
-    gFolder = std::string(home ? home : "/tmp") + "/Library/Application Support/Chicago/Preview/" + appName;
+    gFolder = std::string(home ? home : "/tmp") + "/Library/Application Support/Code Beige/Preview/" + appName;
     makeFolders(gFolder);
     gValues.clear();
     std::ifstream in(gFolder + "/Prefs");

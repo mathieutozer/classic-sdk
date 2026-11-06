@@ -22,7 +22,7 @@ inline void linkTrace(const char*, long) {}
 
 namespace {
 
-// How long MacTCP keeps trying to deliver before giving up on Chicago, in
+// How long MacTCP keeps trying to deliver before giving up on Code Beige, in
 // seconds: the most it allows. Over a lossy link (an LC III on BlueSCSI
 // Wi-Fi) MacTCP backs off between resends, and 30 seconds cut whole-screen
 // frames off partway.
@@ -114,7 +114,7 @@ void LinkServer::listen() {
     mOpenPB.csParam.open.ulpTimeoutValue = kULPTimeout;
     mOpenPB.csParam.open.ulpTimeoutAction = kAbortOnTimeout;
     mOpenPB.csParam.open.validityFlags = kValidity;
-    // Wait for Chicago as long as it takes.
+    // Wait for Code Beige as long as it takes.
     mOpenPB.csParam.open.commandTimeoutValue = 0;
     mOpenPB.csParam.open.localPort = mPort;
     linkTrace("PassiveOpen", PBControlAsync(reinterpret_cast<ParmBlkPtr>(&mOpenPB)));
@@ -397,7 +397,7 @@ void LinkServer::idle() {
     if (mReceiveError != noErr) {
         OSErr error = mReceiveError;
         linkTrace("receive failed", error);
-        // Closing and terminated are Chicago going away; anything else is news.
+        // Closing and terminated are Code Beige going away; anything else is news.
         if (error != connectionClosing && error != connectionTerminated) {
             char text[80];
             std::snprintf(text, sizeof text, "The connection failed (error %d).", error);
@@ -463,7 +463,7 @@ bool LinkServer::nextMessage(Message& message) {
     if (mIn.size() < 8) return false;
     uint32_t length = read32(mIn.data() + 4);
     if (length > kMaxMessage) {
-        // Not Chicago, or out of step with it.
+        // Not Code Beige, or out of step with it.
         drop();
         return false;
     }

@@ -2,7 +2,7 @@
 
 C++ runtime for Classic Macintosh (68k) applications built with the Retro68 toolchain
 and run in BasiliskII. It is the runtime target for the
-[Code Beige](https://github.com/mathieutozer/chicago) visual resource editor.
+[Code Beige](https://github.com/mathieutozer/codebeige) visual resource editor.
 
 Use the root CMake targets and the project workflow in README.md. Native preview
 and 68k builds must share `cmake/ClassicSources.cmake`. Keep build output in each

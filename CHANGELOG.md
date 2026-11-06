@@ -4,6 +4,17 @@ Versions follow the rules in AGENTS.md › Versions. A project pins the version 
 works with in its document (`"sdk": "0.2.0"`), and builds only with an SDK that
 satisfies it.
 
+## 0.3.0 (2026-11-06)
+
+- Only Code Beige's names now; the Chicago ones are gone. A project names its
+  document with `CODE_BEIGE_DOCUMENT`; packages are cached in
+  `~/.codebeige/packages` (or `CODE_BEIGE_PACKAGE_CACHE`) and bring a
+  `codebeige-package.cmake` recipe; the preview's Mac fonts come from
+  `~/.codebeige/fonts`, and its apps' settings live in
+  `~/Library/Application Support/Code Beige/Preview`.
+- Link's CMake target is `BeigeLink`, so it builds `BeigeLink.APPL`, `.bin` and
+  `.dsk`. Link itself is unchanged (still version 19).
+
 ## 0.2.3 (2026-11-06)
 
 - Code Beige's names throughout, each old one still honoured: a project names its

@@ -1,6 +1,6 @@
 #pragma once
 /* Stands in for Claude68's ui/Settings.h: the engine's prefs file keeps these
-   settings beside its TLS caches. Chicago apps keep their own settings, so
+   settings beside its TLS caches. Code Beige apps keep their own settings, so
    only the layout matters here. */
 
 struct AppSettings {

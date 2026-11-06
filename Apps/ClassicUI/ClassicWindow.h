@@ -19,7 +19,7 @@
 namespace ClassicUI {
 
 // Whether a Quit Apple event arrived, from the Finder's Shut Down or from
-// Chicago Link. ClassicWindow::processEvent returns false once it has.
+// Beige Link. ClassicWindow::processEvent returns false once it has.
 bool quitRequested();
 
 class ClassicWindow {
@@ -47,7 +47,7 @@ public:
     // The whole screen less the menu bar: a full-screen window's bounds.
     static Rect screenBelowMenuBar();
 #ifdef CLASSIC_PREVIEW
-    // Chicago's preview: the app's open windows, first opened first, for the
+    // Code Beige's preview: the app's open windows, first opened first, for the
     // engine to draw while the app's own loop runs on a thread of its own
     // (previewRunningMain in PreviewApp.h).
     static std::vector<ClassicWindow*>& previewWindows();

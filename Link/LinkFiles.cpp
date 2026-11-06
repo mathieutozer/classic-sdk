@@ -1,5 +1,5 @@
 /*
- * LinkFiles - the Mac's disks and folders, for Chicago to look through and
+ * LinkFiles - the Mac's disks and folders, for Code Beige to look through and
  * tidy: list, make folders, rename, move, copy, put in the Trash and read.
  * Items are named by full path, "Macintosh HD:System Folder:Extensions",
  * as Mac OS writes them. See PROTOCOL.md (version 12).

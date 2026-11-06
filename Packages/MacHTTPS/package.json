@@ -9,7 +9,7 @@
   "requires": "68020 or later, MacTCP or Open Transport",
   "notes": [
     "Includes prebuilt libraries: mbedTLS 3.2.1 and MacTCPHelper.",
-    "Includes an Apple header (MacTCP's AddressXlation.h); it's fetched from upstream, never shipped with Chicago.",
+    "Includes an Apple header (MacTCP's AddressXlation.h); it's fetched from upstream, never shipped with Code Beige.",
     "Pins the Google Trust Services certificates Cloudflare uses; other servers need their own in RootCert.cpp."
   ]
 }

@@ -1,7 +1,7 @@
 /*
- * Chicago Link - lets Chicago use this Mac as a run destination.
+ * Beige Link - lets Code Beige use this Mac as a run destination.
  *
- * Leave it running (in the Startup Items folder, say). Chicago connects on
+ * Leave it running (in the Startup Items folder, say). Code Beige connects on
  * port 6800, copies each new build into the Beige Builds folder beside
  * this app, quits the old one and launches the new one, and reads back its
  * debug log and the screen. See PROTOCOL.md.
@@ -73,7 +73,7 @@ int main() {
         LinkHost::yielding(false);
         if (!running) break;
         host.idle();
-        // Short sleeps while Chicago is connected, so transfers keep moving.
+        // Short sleeps while Code Beige is connected, so transfers keep moving.
         RunLoop::shared().setSleepTime(host.busy() ? 1 : 10);
 
         std::string nowStatus = host.status();

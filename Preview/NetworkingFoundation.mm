@@ -223,7 +223,7 @@ Error URLSession::sendSynchronousRequest(
         [task resume];
 
         // Blocking as on the Mac, but yielding meanwhile: the preview's
-        // engine (and Chicago) carry on while the app waits.
+        // engine (and Code Beige) carry on while the app waits.
         while (dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_MSEC)) != 0) {
             ClassicPreviewYieldToAnyThread();
         }

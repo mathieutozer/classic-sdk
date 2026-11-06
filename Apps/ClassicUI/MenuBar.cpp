@@ -355,7 +355,7 @@ MenuBarView* MenuBarFromResourceImpl(
     Handle mbar = GetNewMBar(mbarID);
     if (!mbar) {
 #ifdef CLASSIC_PREVIEW
-        // Chicago's preview has no menu bar: an empty one, so the app's
+        // Code Beige's preview has no menu bar: an empty one, so the app's
         // calls on it (ticking an item, say) do nothing, as they can't fail
         // on the Mac.
         return view;

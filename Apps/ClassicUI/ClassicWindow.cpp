@@ -39,7 +39,7 @@ bool gQuitAppleEvent = false;
 #ifndef CLASSIC_PREVIEW
 pascal OSErr handleOpenApplication(const AppleEvent*, AppleEvent*, long) { return noErr; }
 
-// The Finder's Shut Down, or Chicago Link replacing the app with a new build.
+// The Finder's Shut Down, or Beige Link replacing the app with a new build.
 pascal OSErr handleQuitApplication(const AppleEvent*, AppleEvent*, long) {
     gQuitAppleEvent = true;
     return noErr;
@@ -521,7 +521,7 @@ std::vector<ClassicWindow*>& ClassicWindow::previewWindows() {
 
 bool ClassicWindow::processEvent() {
 #ifdef CLASSIC_PREVIEW
-    // In Chicago's preview the engine draws the window and hands its views
+    // In Code Beige's preview the engine draws the window and hands its views
     // the mouse and keys; the app's loop, on a thread of its own, gives it
     // the Mac here, as WaitNextEvent would give other apps the CPU.
     YieldToAnyThread();

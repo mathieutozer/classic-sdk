@@ -1,6 +1,6 @@
 # Lets a plain Retro68 project written for Apple's Universal Interfaces build
 # with the open Multiversal interfaces, without using the rest of the SDK.
-# Chicago passes it as CMAKE_PROJECT_INCLUDE, so it runs after the project's
+# Code Beige passes it as CMAKE_PROJECT_INCLUDE, so it runs after the project's
 # own project() call and changes nothing in the project's files: it adds the
 # SDK's stand-in headers (MacTCP.h, Threads.h, Folders.h...) and the
 # compatibility header (missing types, const overloads, Apple's two-argument

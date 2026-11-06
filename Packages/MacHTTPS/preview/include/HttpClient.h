@@ -3,7 +3,7 @@
  *
  * The engine's public interface (src/core/net/HttpClient.h, less the Uri
  * overloads), made over Foundation's NSURLSession in HttpClient.mm, so an
- * app's own networking code runs unchanged in Chicago's preview. Requests
+ * app's own networking code runs unchanged in Code Beige's preview. Requests
  * block until answered, as the engine's do; while one waits, other
  * cooperative threads run.
  */

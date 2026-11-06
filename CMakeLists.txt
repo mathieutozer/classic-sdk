@@ -87,18 +87,15 @@ if(CLASSIC_SDK_NATIVE)
   target_compile_features(classic_snapshot PRIVATE cxx_std_17)
   target_link_libraries(classic_snapshot PRIVATE
     "-framework CoreFoundation" "-framework CoreGraphics" "-framework ImageIO")
-  set(_classic_sdk_font "${CMAKE_CURRENT_SOURCE_DIR}/../Package/ChicagoKit/Sources/ClassicRendering/Resources/ChicagoFLF.ttf")
+  set(_classic_sdk_font "${CMAKE_CURRENT_SOURCE_DIR}/../Package/BeigeKit/Sources/ClassicRendering/Resources/ChicagoFLF.ttf")
   if(NOT EXISTS "${_classic_sdk_font}")
     set(_classic_sdk_font "")
   endif()
   set(CLASSIC_SDK_PREVIEW_FONT "${_classic_sdk_font}" CACHE FILEPATH "TrueType font the preview draws text with")
   # The Mac's own bitmap fonts, where Code Beige has copied them from the
   # user's system disk (scripts/extract-mac-fonts.py): snapshots then draw text
-  # as the Mac does. Before the rename the workspace was ~/.chicago.
+  # as the Mac does.
   set(_classic_sdk_mac_fonts "$ENV{HOME}/.codebeige/fonts/Mac Fonts.rsrc")
-  if(NOT EXISTS "${_classic_sdk_mac_fonts}")
-    set(_classic_sdk_mac_fonts "$ENV{HOME}/.chicago/fonts/Mac Fonts.rsrc")
-  endif()
   if(NOT EXISTS "${_classic_sdk_mac_fonts}")
     set(_classic_sdk_mac_fonts "")
   endif()

@@ -1,8 +1,8 @@
 # The SDK's version, and the one a project's document pins with "sdk":
 # "x.y.z" (or "x.y"). A pin is satisfied the way Cargo's caret is: below 1.0,
 # the same minor and at least the pin's patch; from 1.0, the same major and at
-# least the pin's minor and patch. Chicago resolves an SDK by the same rules
-# (setup/sdk_versions.py, ChicagoEnvironment's SDKResolver); all three are
+# least the pin's minor and patch. Code Beige resolves an SDK by the same rules
+# (setup/sdk_versions.py, BeigeEnvironment's SDKResolver); all three are
 # tested against Tests/Version/cases.json.
 
 # <out> becomes "major;minor;patch", or empty when <text> isn't a version.
