@@ -1,0 +1,24 @@
+{
+  "parse": [
+    {"text": "0.2.0", "version": [0, 2, 0]},
+    {"text": "0.2", "version": [0, 2, 0]},
+    {"text": "1.10.3", "version": [1, 10, 3]},
+    {"text": "v0.2.0", "version": null},
+    {"text": "latest", "version": null},
+    {"text": "", "version": null},
+    {"text": "0.2.0-beta", "version": null},
+    {"text": "1.2.3.4", "version": null}
+  ],
+  "compatible": [
+    {"pin": "0.2.0", "sdk": "0.2.0", "compatible": true},
+    {"pin": "0.2.0", "sdk": "0.2.5", "compatible": true},
+    {"pin": "0.2.3", "sdk": "0.2.1", "compatible": false},
+    {"pin": "0.2.0", "sdk": "0.3.0", "compatible": false},
+    {"pin": "0.3.0", "sdk": "0.2.9", "compatible": false},
+    {"pin": "0.2", "sdk": "0.2.0", "compatible": true},
+    {"pin": "1.2.0", "sdk": "1.4.1", "compatible": true},
+    {"pin": "1.2.0", "sdk": "2.0.0", "compatible": false},
+    {"pin": "1.4.0", "sdk": "1.3.9", "compatible": false},
+    {"pin": "1.0.0", "sdk": "0.9.0", "compatible": false}
+  ]
+}

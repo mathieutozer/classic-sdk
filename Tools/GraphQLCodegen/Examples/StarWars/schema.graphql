@@ -1,0 +1,114 @@
+# Star Wars API Schema (subset)
+
+schema {
+  query: Root
+}
+
+type Root {
+  allFilms(first: Int, after: String): FilmsConnection
+  film(id: ID, filmID: ID): Film
+  allPeople(first: Int, after: String): PeopleConnection
+  person(id: ID, personID: ID): Person
+  allPlanets(first: Int, after: String): PlanetsConnection
+  planet(id: ID, planetID: ID): Planet
+}
+
+type Film {
+  id: ID!
+  title: String
+  episodeID: Int
+  openingCrawl: String
+  director: String
+  releaseDate: String
+  characterConnection(first: Int, after: String): FilmCharactersConnection
+  planetConnection(first: Int, after: String): FilmPlanetsConnection
+}
+
+type Person {
+  id: ID!
+  name: String
+  birthYear: String
+  eyeColor: String
+  hairColor: String
+  height: Int
+  mass: Float
+  gender: String
+  homeworld: Planet
+  filmConnection(first: Int, after: String): PersonFilmsConnection
+  speciesConnection(first: Int, after: String): PersonSpeciesConnection
+}
+
+type Planet {
+  id: ID!
+  name: String
+  population: Float
+  climate: String
+  terrain: String
+  diameter: Int
+  gravity: String
+  orbitalPeriod: Int
+  rotationPeriod: Int
+  surfaceWater: Float
+  residentConnection(first: Int, after: String): PlanetResidentsConnection
+  filmConnection(first: Int, after: String): PlanetFilmsConnection
+}
+
+# Connections
+type FilmsConnection {
+  films: [Film]
+  totalCount: Int
+}
+
+type PeopleConnection {
+  people: [Person]
+  totalCount: Int
+}
+
+type PlanetsConnection {
+  planets: [Planet]
+  totalCount: Int
+}
+
+type FilmCharactersConnection {
+  characters: [Person]
+  totalCount: Int
+}
+
+type FilmPlanetsConnection {
+  planets: [Planet]
+  totalCount: Int
+}
+
+type PersonFilmsConnection {
+  films: [Film]
+  totalCount: Int
+}
+
+type PersonSpeciesConnection {
+  species: [Species]
+  totalCount: Int
+}
+
+type PlanetResidentsConnection {
+  residents: [Person]
+  totalCount: Int
+}
+
+type PlanetFilmsConnection {
+  films: [Film]
+  totalCount: Int
+}
+
+type Species {
+  id: ID!
+  name: String
+  classification: String
+  designation: String
+  averageHeight: Float
+  averageLifespan: Int
+  eyeColors: String
+  hairColors: String
+  skinColors: String
+  language: String
+  homeworld: Planet
+}

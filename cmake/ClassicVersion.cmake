@@ -1,0 +1,77 @@
+# The SDK's version, and the one a project's document pins with "sdk":
+# "x.y.z" (or "x.y"). A pin is satisfied the way Cargo's caret is: below 1.0,
+# the same minor and at least the pin's patch; from 1.0, the same major and at
+# least the pin's minor and patch. Chicago resolves an SDK by the same rules
+# (setup/sdk_versions.py, ChicagoEnvironment's SDKResolver); all three are
+# tested against Tests/Version/cases.json.
+
+# <out> becomes "major;minor;patch", or empty when <text> isn't a version.
+function(classic_sdk_parse_version out text)
+  string(REGEX MATCH "^([0-9]+)\\.([0-9]+)(\\.([0-9]+))?$" matched "${text}")
+  if(NOT matched)
+    set(${out} "" PARENT_SCOPE)
+    return()
+  endif()
+  set(patch "${CMAKE_MATCH_4}")
+  if(patch STREQUAL "")
+    set(patch 0)
+  endif()
+  # Leading zeros go: "02" is 2, as Python's int() and Swift's Int() read it.
+  math(EXPR major "${CMAKE_MATCH_1}")
+  math(EXPR minor "${CMAKE_MATCH_2}")
+  math(EXPR patch "${patch}")
+  set(${out} "${major};${minor};${patch}" PARENT_SCOPE)
+endfunction()
+
+# <out> becomes TRUE when SDK version <sdk> satisfies the pin <pin>.
+function(classic_sdk_version_compatible out pin sdk)
+  classic_sdk_parse_version(p "${pin}")
+  classic_sdk_parse_version(s "${sdk}")
+  set(${out} FALSE PARENT_SCOPE)
+  if(NOT p OR NOT s)
+    return()
+  endif()
+  list(GET p 0 pmajor)
+  list(GET p 1 pminor)
+  list(GET p 2 ppatch)
+  list(GET s 0 smajor)
+  list(GET s 1 sminor)
+  list(GET s 2 spatch)
+  if(NOT smajor EQUAL pmajor)
+    return()
+  endif()
+  if(pmajor EQUAL 0)
+    if(sminor EQUAL pminor AND NOT spatch LESS ppatch)
+      set(${out} TRUE PARENT_SCOPE)
+    endif()
+  elseif(sminor GREATER pminor OR (sminor EQUAL pminor AND NOT spatch LESS ppatch))
+    set(${out} TRUE PARENT_SCOPE)
+  endif()
+endfunction()
+
+# Stops the build when <document> pins an SDK version this SDK doesn't satisfy.
+function(classic_sdk_check_document_version document)
+  get_filename_component(name "${document}" NAME)
+  file(READ "${document}" json)
+  string(JSON pin ERROR_VARIABLE missing GET "${json}" sdk)
+  if(missing)
+    message(STATUS "${name} doesn't pin a Classic SDK version; building with ${CLASSIC_SDK_VERSION}.")
+    return()
+  endif()
+  classic_sdk_parse_version(parsed "${pin}")
+  if(NOT parsed)
+    message(FATAL_ERROR "The document's \"sdk\" is \"${pin}\"; it should be a version like \"0.2.0\".")
+  endif()
+  classic_sdk_version_compatible(ok "${pin}" "${CLASSIC_SDK_VERSION}")
+  if(NOT ok)
+    list(GET parsed 0 major)
+    list(GET parsed 1 minor)
+    if(major EQUAL 0)
+      set(line "0.${minor}")
+    else()
+      set(line "${major}")
+    endif()
+    message(FATAL_ERROR "This project needs Classic SDK ${line} (its document says \"sdk\": \"${pin}\"), "
+      "and this is Classic SDK ${CLASSIC_SDK_VERSION} at ${CLASSIC_SDK_ROOT}.")
+  endif()
+endfunction()

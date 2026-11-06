@@ -1,0 +1,15 @@
+{
+  "name": "MacHTTPS",
+  "summary": "HTTPS for any app: TLS 1.2 over MacTCP, fast enough for Cloudflare's handshake timeout. The engine from Claude68.",
+  "url": "https://github.com/SLKK-design/Claude68",
+  "revision": "f2877c543d836b7b60af622c63c04b24e12cfde2",
+  "products": ["MacHTTPS::Client"],
+  "license": "0BSD (bundled mbedTLS: Apache-2.0; micro-ecc, curve25519-donna: BSD; http-parser, yuarel, gason: MIT)",
+  "author": "Lin van der Slikke",
+  "requires": "68020 or later, MacTCP or Open Transport",
+  "notes": [
+    "Includes prebuilt libraries: mbedTLS 3.2.1 and MacTCPHelper.",
+    "Includes an Apple header (MacTCP's AddressXlation.h); it's fetched from upstream, never shipped with Chicago.",
+    "Pins the Google Trust Services certificates Cloudflare uses; other servers need their own in RootCert.cpp."
+  ]
+}
