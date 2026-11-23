@@ -10,6 +10,7 @@
  */
 
 #include "LinkHost.h"
+#include "Checksum.h"
 
 #include <Folders.h>
 #include <Memory.h>
@@ -30,7 +31,7 @@ const long kRootParentID = 1;
 const long kCopyChunk = 16 * 1024;
 const int kCopyDepth = 12;
 // The most a READ sends at once.
-const uint32_t kMaxRead = 32 * 1024;
+const uint32_t kMaxRead = 4 * 1024;
 
 uint16_t read16(const std::vector<char>& p, size_t at) {
     if (at + 2 > p.size()) return 0;
@@ -470,6 +471,28 @@ void LinkHost::readItem(const std::vector<char>& p) {
         return;
     }
     reply(fourCC("BYTE"), out);
+}
+
+// Checksums stay on the Mac; verification sends only eight bytes back.
+void LinkHost::checksumItem(const std::vector<char>& p) {
+    if(p.size()<2){reply(fourCC("FAIL"),"Checksum needs a fork and a file path.");return;}
+    FSSpec spec;short ref=0;
+    OSErr err=specFor(std::string(p.begin()+1,p.end()),spec);
+    if(err==noErr)err=p[0] ? FSpOpenRF(&spec,fsRdPerm,&ref):FSpOpenDF(&spec,fsRdPerm,&ref);
+    if(err!=noErr){reply(fourCC("FAIL"),failure("Opening it",err));return;}
+    long length=0;err=GetEOF(ref,&length);
+    if(err==noErr&&(length<0||length>16L*1024*1024))err=paramErr;
+    LinkCRC32 crc;char buffer[1024];long remaining=length;
+    while(err==noErr&&remaining>0){
+        long count=std::min<long>(sizeof buffer,remaining);const long wanted=count;
+        err=FSRead(ref,&count,buffer);
+        if(err==eofErr&&count==wanted&&remaining==wanted)err=noErr;
+        if(err==noErr&&count!=wanted)err=eofErr;
+        if(err==noErr){crc.update(buffer,size_t(count));remaining-=count;}
+    }
+    const OSErr closed=FSClose(ref);if(err==noErr)err=closed;
+    if(err!=noErr){reply(fourCC("FAIL"),failure("Checksumming it",err));return;}
+    std::string out;put32(out,uint32_t(length));put32(out,crc.value());reply(fourCC("CSUM"),out);
 }
 
 // For FILE with destination 3: the folder named after the destination byte.

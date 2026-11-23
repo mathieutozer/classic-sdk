@@ -39,7 +39,7 @@ const unsigned short kPort = 6800;
 // that drives it is Code Beige. (Copies already on a Mac keep their file name.)
 // Bump with each change to what Beige Link does; INFO reports it, with
 // the build date, so Code Beige can tell which copy a Mac runs.
-const char* kVersion = "19";
+const char* kVersion = "20";
 const unsigned char kOldName[] = "\pBeige Link (old)";
 
 // Deletes the copy an update renamed out of the way. True while it's still
@@ -575,6 +575,7 @@ void LinkHost::handle(LinkServer::Message& message) {
     case fourCC("DUPL"): copyItemTo(p); break;
     case fourCC("TRSH"): trashItem(p); break;
     case fourCC("READ"): readItem(p); break;
+    case fourCC("CSUM"): checksumItem(p); break;
     case fourCC("STAT"): {
         char text[320];
         std::snprintf(text, sizeof text,

@@ -4,6 +4,13 @@ Versions follow the rules in AGENTS.md › Versions. A project pins the version 
 works with in its document (`"sdk": "0.2.0"`), and builds only with an SDK that
 satisfies it.
 
+## 0.3.1 (2026-11-10)
+
+- Beige Link 20 caps READ responses at 4 KiB and adds CSUM: a bounded,
+  streaming CRC32 of either fork. File verification can now return eight bytes
+  rather than transferring the file again. Existing clients' read loops remain
+  compatible. No application runtime API or companion-asset format changes.
+
 ## 0.3.0 (2026-11-06)
 
 - Only Code Beige's names now; the Chicago ones are gone. A project names its

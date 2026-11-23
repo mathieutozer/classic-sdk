@@ -107,6 +107,7 @@ private:
     void copyItemTo(const std::vector<char>& payload);
     void trashItem(const std::vector<char>& payload);
     void readItem(const std::vector<char>& payload);
+    void checksumItem(const std::vector<char>& payload);
     bool uploadFolder(const std::vector<char>& payload, size_t at);
     bool isProtected(const FSSpec& spec);
     bool changeableItem(const std::string& path, const char* what, FSSpec& spec);

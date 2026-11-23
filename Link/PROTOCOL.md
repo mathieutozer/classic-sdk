@@ -42,7 +42,8 @@ also send `LOGL`, `FRAM` and `EXIT`, which aren't replies.
 | `MOVE` | u16 length and an item's full path, then the full path of a folder on the same disk (version 12) | `OKAY` or `FAIL` |
 | `DUPL` | u16 length and an item's full path, then the full path of a folder on any disk (version 12) | `OKAY` once the copy (both forks and Finder info; folders with everything in them) is made, or `FAIL` if something there has its name |
 | `TRSH` | an item's full path (version 12) | `OKAY` with its name in its disk's Trash (numbered if the Trash had that name already), or `FAIL` |
-| `READ` | u8 fork (0 data, 1 resource), u32 offset, u32 count, then a file's full path (version 12) | `BYTE`: u32 the fork's length, then up to 32 KB from the offset |
+| `READ` | u8 fork (0 data, 1 resource), u32 offset, u32 count, then a file's full path (version 12) | `BYTE`: u32 the fork's length, then up to 32 KB from the offset (version 20 caps responses at 4 KiB) |
+| `CSUM` | u8 fork (0 data, 1 resource), then a full file path (version 20) | `CSUM`: u32 fork length, u32 CRC32 (zlib/IEEE). Streams through a 1 KiB buffer; files up to 16 MiB |
 | `RSTR` | — (version 9) | `OKAY`; then Beige Link asks the Finder to restart the Mac, which asks each app to quit first |
 | `STRT` | u8 on (version 10) | `OKAY` once an alias to Beige Link is in the Startup Items folder (or gone, with 0), so it opens whenever the Mac starts; `FAIL` with a reason. `INFO` reports `startsAtBoot` |
 | `UPDT` | name of a new Beige Link in Beige Builds | `OKAY`, then Beige Link replaces itself with it and quits about three seconds later; reconnect after a few seconds. If the new copy's process has gone by then (version 7 and later), the old copy puts itself back and carries on, so reconnecting finds the old version. `FAIL` keeps the running copy |
