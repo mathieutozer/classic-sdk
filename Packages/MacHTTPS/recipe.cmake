@@ -3,7 +3,8 @@
 # the engine in Claude68's repository. Provides MacHTTPS::Client, whose
 # HttpClient makes HTTPS requests and streams replies.
 #
-# Built from the upstream sources untouched. The engine is compiled into the
+# Built from the upstream sources, untouched but for one line in its network
+# wait (below). The engine is compiled into the
 # app rather than a library because its curve code replaces some of
 # mbedTLS's own functions, which only works when the objects come first.
 
@@ -27,9 +28,24 @@ file(CONFIGURE OUTPUT "${generated}/config.h" CONTENT
   "#pragma once\n#define PREFS_FILE \"\\p${PACKAGE_APP} TLS\"\n#define PREFS_FILE_CREATOR '${PACKAGE_APP_CREATOR}'\n")
 
 set(net "${upstream}/core/net")
+
+# While it waits for an answer, the engine calls WaitNextEvent to let the
+# emulator's network thread run, and throws away the event it gets: keys
+# typed while a request is out never reach the app. Wait for no events
+# instead, as the SDK's own networking does; the app's event loop gets them.
+file(READ "${net}/net_sockets_mac.c" text)
+set(swallows "WaitNextEvent(everyEvent & ~(updateMask | activMask), &_e, 1, nil);")
+string(FIND "${text}" "${swallows}" at)
+if(at EQUAL -1)
+  message(FATAL_ERROR "MacHTTPS: net_sockets_mac.c's network wait has changed; check it still leaves events alone")
+endif()
+string(REPLACE "${swallows}" "WaitNextEvent(0, &_e, 1, nil);" text "${text}")
+file(WRITE "${generated}/net_sockets_mac.c.new" "${text}")
+file(COPY_FILE "${generated}/net_sockets_mac.c.new" "${generated}/net_sockets_mac.c" ONLY_IF_DIFFERENT)
+
 set(engine_sources
   ${net}/HttpClient.cpp ${net}/HttpResponse.cpp ${net}/Uri.cpp ${net}/RootCert.cpp ${net}/gason.cpp
-  ${net}/http_parser.c ${net}/yuarel.c ${net}/net_sockets_mac.c ${net}/fast_alloc.c ${net}/mac_entropy.c
+  ${net}/http_parser.c ${net}/yuarel.c ${generated}/net_sockets_mac.c ${net}/fast_alloc.c ${net}/mac_entropy.c
   ${net}/uECC.c ${net}/uecc_alt.c ${net}/curve25519_sat.c
   ${upstream}/core/helpers/prefs_io.cpp
   ${recipe}/MacHTTPSGlue.cpp)
