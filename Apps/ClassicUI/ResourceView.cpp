@@ -24,6 +24,8 @@
 #include "PopupMenu.h"
 #include "MenuBar.h"
 #include "OutlineView.h"
+#include "DatePickerView.h"
+#include "TabBar.h"
 #ifdef CLASSICUI_HAS_COLUMN_LIST_VIEW
 #include "ColumnListView.h"
 #endif
@@ -61,6 +63,9 @@ enum CUIvTypeTag : unsigned short {
     kTypeOutlineView= 0x0030,
     kTypeChasingArrows = 0x0031,
     kTypeColumnListView = 0x0032,
+    kTypeTabView       = 0x0033,
+    kTypeTabItem       = 0x0034,
+    kTypeDatePicker    = 0x0035,
 };
 
 // Layout TLV tags (matching CUIvEncoder.swift LayoutTag)
@@ -203,6 +208,11 @@ struct CUIvProps {
     std::vector<CUIvColumnDef> columns;
     unsigned char selectionMode = 1;
     unsigned char columnListFlags = 0;  // bit 0: showsBorder, bit 1: isHierarchical, bit 2: showsHeaders
+    // Tab and date picker properties (older documents end before these)
+    unsigned short dateYear = 0;    // 0 = today
+    unsigned short dateMonth = 0;  // 0 = today
+    unsigned short dateDay = 0;    // 0 = today
+    unsigned char selectedIndex = 0;  // the tab that starts out shown
 };
 
 // ============================================================================
@@ -494,6 +504,20 @@ static CUIvProps readProperties(CUIvReader& reader, long propsLength) {
         props.columnListFlags = reader.readByte();
     }
 
+    // Tab and date picker properties (backward-compatible: reader checks ptr < propsEnd)
+    if (reader.ptr + 2 <= propsEnd) {
+        props.dateYear = reader.readUInt16();
+    }
+    if (reader.ptr + 2 <= propsEnd) {
+        props.dateMonth = reader.readUInt16();
+    }
+    if (reader.ptr + 2 <= propsEnd) {
+        props.dateDay = reader.readUInt16();
+    }
+    if (reader.ptr < propsEnd) {
+        props.selectedIndex = reader.readByte();
+    }
+
     // Skip any remaining bytes in the properties block
     reader.ptr = propsEnd;
     return props;
@@ -671,6 +695,38 @@ static ViewPtr readNode(CUIvReader& reader, unsigned short parentTypeTag) {
             auto outlineView = OutlineView();
             if (props.spacing > 0) outlineView->rowHeight(props.spacing);
             view = outlineView;
+            break;
+        }
+
+        case kTypeTabItem: {
+            // One tab: its title, and the content it shows when selected.
+            ViewList content(children.begin(), children.end());
+            view = std::make_shared<TabItemView>(props.title, std::move(content));
+            break;
+        }
+
+        case kTypeTabView: {
+            // The tab bar; its children are the tab items.
+            ViewList items(children.begin(), children.end());
+            view = std::make_shared<TabBarView>(std::move(items), props.selectedIndex);
+            break;
+        }
+
+        case kTypeDatePicker: {
+            int year = props.dateYear;
+            int month = props.dateMonth;
+            int day = props.dateDay;
+            if (year < 1904 || month < 1 || month > 12 || day < 1) {
+                // The document leaves the date out: start at today.
+                DateTimeRec now;
+                GetTime(&now);
+                year = now.year + 1904;
+                month = now.month;
+                day = now.day;
+            }
+            auto picker = std::make_shared<DatePickerView>(year, month, day);
+            picker->setDate(year, month, day);  // clamps a day the month doesn't have
+            view = picker;
             break;
         }
 

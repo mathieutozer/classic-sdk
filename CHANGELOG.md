@@ -4,6 +4,24 @@ Versions follow the rules in AGENTS.md › Versions. A project pins the version 
 works with in its document (`"sdk": "0.2.0"`), and builds only with an SDK that
 satisfies it.
 
+## 0.4.0 (2026-11-29)
+
+- **TabBar**, a new ClassicUI view: classic Mac folder tabs over one panel,
+  SDK-drawn in the grayscale Platinum look. Its children are `TabItem`s, each
+  with a title and the content it shows when selected; clicking a tab switches
+  panes and fires `setOnTabChange`. Only the selected pane is in the layout, and
+  a pane that was hidden gets its native controls when it first appears.
+- **DatePicker** joins the resource pipeline: a `datePicker` view in a document
+  becomes the SDK-drawn calendar (added in ClassicUI with 0.3.x sources), with
+  the initial date in its `year`, `month` and `day` properties (or today, when
+  the document leaves them out).
+- CUIv learns three type tags: `tabView` (0x0033), `tabItem` (0x0034) and
+  `datePicker` (0x0035). Older SDKs still read newer documents: the new
+  properties ride at the end of the properties block, which readers that don't
+  know them skip.
+- `windowForView(View*)`, new in ClassicUI, tells a view which window shows it
+  (its root's window, or the current one).
+
 ## 0.3.1 (2026-11-10)
 
 - Beige Link 20 caps READ responses at 4 KiB and adds CSUM: a bounded,

@@ -1,4 +1,5 @@
 #include <chrono>
+#include <ctime>
 #include <unistd.h>
 #include <condition_variable>
 #include <atomic>
@@ -816,6 +817,37 @@ ULONGINT TickCount() {
   return ULONGINT(std::chrono::duration_cast<std::chrono::milliseconds>(elapsed).count() * 60 / 1000);
 }
 void Delay(LONGINT, LONGINT*) {}
+
+// The current date and time as a DateTimeRec (Mac years since 1904).
+// Snapshot tests can pin it with ClassicPreviewSetDate; negative means real clock.
+static std::atomic<long long> gFixedDate{-1};
+extern "C" void ClassicPreviewSetDate(long long macSecondsSince1904) { gFixedDate.store(macSecondsSince1904); }
+void GetTime(DateTimeRec* d) {
+  if (!d) return;
+  long long fixed = gFixedDate.load();
+  std::time_t now;
+  if (fixed >= 0) {
+    // macSecondsSince1904 is seconds since 1904-01-01 in Mac OS time.
+    static const auto kMacEpochOffset = 2082844800LL;  // seconds between 1970 and 1904
+    now = std::time_t(fixed - kMacEpochOffset);
+  } else {
+    now = std::time(nullptr);
+  }
+  std::tm tmv{};
+#if defined(__APPLE__) || defined(__MACH__)
+  localtime_r(&now, &tmv);
+#else
+  tmv = *std::localtime(&now);
+#endif
+  d->year = INTEGER(tmv.tm_year + 1900 - 1904);
+  d->month = INTEGER(tmv.tm_mon + 1);
+  d->day = INTEGER(tmv.tm_mday);
+  d->hour = INTEGER(tmv.tm_hour);
+  d->minute = INTEGER(tmv.tm_min);
+  d->second = INTEGER(tmv.tm_sec);
+  // dayOfWeek: Mac OS counts Sunday=1 .. Saturday=7 (Apple's convention).
+  d->dayOfWeek = INTEGER(tmv.tm_wday + 1);
+}
 
 // ============================================================================
 // Mixed Mode Manager (stubs for UPP creation)

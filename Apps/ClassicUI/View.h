@@ -32,6 +32,9 @@ using ActionCallback = std::function<void()>;
 // Current window management (for setNeedsRedraw to work correctly)
 void setCurrentWindow(WindowPtr window);
 WindowPtr getCurrentWindow();
+// The window showing a view: its root's window, or the current one.
+// Nullptr before the view is in a window (while it is being built, say).
+WindowPtr windowForView(const View* view);
 // Which window shows a view tree, by its root; ClassicWindow keeps this, so
 // a view in a second window invalidates that window, not the current one.
 void setWindowForRoot(const class View* root, WindowPtr window);

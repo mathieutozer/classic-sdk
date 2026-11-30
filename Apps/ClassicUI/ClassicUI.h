@@ -31,6 +31,8 @@
 #include "Divider.h"
 #include "Rectangle.h"
 #include "Canvas.h"
+#include "DatePickerView.h"
+#include "TabBar.h"
 #include "Image.h"
 #include "ListView.h"
 #include "MenuBar.h"

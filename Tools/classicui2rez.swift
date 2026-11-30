@@ -109,6 +109,12 @@ struct ViewProperties: Codable {
   var showsHeaders: Bool?
   var isFocused: Bool?
   var isIndeterminate: Bool?
+  /// DatePicker's initial date. Nil or a zero year means today.
+  var year: Int?
+  var month: Int?
+  var day: Int?
+  /// TabBar's initially selected tab (the first, by default).
+  var selectedIndex: Int?
 }
 
 enum ViewType: String, Codable {
@@ -120,6 +126,8 @@ enum ViewType: String, Codable {
   case outlineView
   case chasingArrows
   case columnListView
+  case tabView, tabItem
+  case datePicker
 
   var binaryTag: UInt16 {
     switch self {
@@ -144,6 +152,9 @@ enum ViewType: String, Codable {
     case .outlineView: return 0x0030
     case .chasingArrows: return 0x0031
     case .columnListView: return 0x0032
+    case .tabView: return 0x0033
+    case .tabItem: return 0x0034
+    case .datePicker: return 0x0035
     }
   }
 }
@@ -490,6 +501,14 @@ func encodeCUIvProperties(
   if props.isHierarchical == true { columnListFlags |= 0x02 }
   if props.showsHeaders == true { columnListFlags |= 0x04 }
   data.append(columnListFlags)
+
+  // Tab and date picker properties (backward-compatible: older SDKs skip the
+  // rest of the properties block; a document that leaves these out keeps the
+  // defaults — the first tab shown, the date picker on today).
+  appendUInt16(UInt16(clamping: props.year ?? 0), to: &data)
+  appendUInt16(UInt16(clamping: props.month ?? 0), to: &data)
+  appendUInt16(UInt16(clamping: props.day ?? 0), to: &data)
+  data.append(UInt8(clamping: props.selectedIndex ?? 0))
 }
 
 // Layout TLV tags

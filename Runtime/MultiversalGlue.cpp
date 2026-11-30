@@ -63,6 +63,13 @@ pascal void GetIndPattern(Byte* output, INTEGER resourceID, INTEGER index) {
     HSetState(patterns, state);
 }
 
+// The current date and time as a DateTimeRec: mac-time from the low-memory
+// global, converted by the Toolbox's own SecondsToDate trap.
+pascal void GetTime(DateTimeRec* d) {
+    if (!d) return;
+    SecondsToDate(LMGetTime(), d);
+}
+
 // The top of the application heap's allowed growth, from the low-memory global.
 pascal Ptr GetApplLimit() {
     return LMGetApplLimit();

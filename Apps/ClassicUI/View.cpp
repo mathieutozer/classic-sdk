@@ -46,7 +46,7 @@ short growBoxInset(WindowPtr window, const Rect& bounds) {
 }
 
 // The window a view is in: its root's, or the current one.
-static WindowPtr windowFor(const View* view) {
+WindowPtr windowForView(const View* view) {
     while (view->parent()) view = view->parent();
     auto it = windowsByRoot().find(view);
     return it != windowsByRoot().end() ? it->second : sCurrentWindow;
@@ -131,7 +131,7 @@ void View::resolveFrames(Point origin) {
 void View::setNeedsRedraw() {
     mNeedsRedraw = true;
 
-    WindowPtr window = windowFor(this);
+    WindowPtr window = windowForView(this);
     if (!window) return;
 
     GrafPtr oldPort;
