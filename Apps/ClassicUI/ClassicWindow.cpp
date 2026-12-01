@@ -35,6 +35,9 @@ namespace ClassicUI {
 
 namespace {
 bool gQuitAppleEvent = false;
+// The app asked to quit from its own code (ClassicUI::quit), as its
+// File > Quit would, rather than from the Finder or Beige Link.
+bool gProgrammaticQuit = false;
 
 #ifndef CLASSIC_PREVIEW
 pascal OSErr handleOpenApplication(const AppleEvent*, AppleEvent*, long) { return noErr; }
@@ -58,6 +61,8 @@ void installAppleEventHandlers() {
 } // namespace
 
 bool quitRequested() { return gQuitAppleEvent; }
+
+void quit() { gProgrammaticQuit = true; }
 
 // The default button under a view, or with cancel the one titled Cancel.
 static ButtonView* findButton(View* view, bool cancel) {
@@ -147,6 +152,12 @@ ClassicWindow::~ClassicWindow() {
         if (mContent) setWindowForRoot(mContent.get(), nullptr);
         DisposeWindow(mWindow);
     }
+}
+
+void ClassicWindow::close() {
+    if (mShouldClose) return;
+    if (mOnClose) mOnClose();
+    mShouldClose = true;
 }
 
 void ClassicWindow::setContent(ViewPtr newContent) {
@@ -525,7 +536,7 @@ bool ClassicWindow::processEvent() {
     // the mouse and keys; the app's loop, on a thread of its own, gives it
     // the Mac here, as WaitNextEvent would give other apps the CPU.
     YieldToAnyThread();
-    return !mShouldClose && !quitRequested();
+    return !mShouldClose && !quitRequested() && !gProgrammaticQuit;
 #endif
     EventRecord event;
     static int eventLogCount = 0;
@@ -745,7 +756,7 @@ bool ClassicWindow::processEvent() {
         BlockEditorView::idleTick();
     }
 
-    return !mShouldClose && !gQuitAppleEvent;
+    return !mShouldClose && !quitRequested() && !gProgrammaticQuit;
 }
 
 void ClassicWindow::run() {

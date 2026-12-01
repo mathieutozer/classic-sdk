@@ -4,6 +4,16 @@ Versions follow the rules in AGENTS.md › Versions. A project pins the version 
 works with in its document (`"sdk": "0.2.0"`), and builds only with an SDK that
 satisfies it.
 
+## 0.4.1 (2026-11-30)
+
+- `ClassicUI::quit()`, new in ClassicUI, asks the app to quit from its own
+  code, as File > Quit would: `ClassicWindow::processEvent` returns false from
+  its next pass, so the app's event loop ends and the app exits to the shell.
+- `ClassicWindow::close()`, new, closes a window as its close box would: it
+  fires the window's `onClose` handler and marks it `shouldClose()`. With
+  `windowForView` and `ClassicWindow::lookup`, the window showing a given view
+  can now close itself.
+
 ## 0.4.0 (2026-11-29)
 
 - **TabBar**, a new ClassicUI view: classic Mac folder tabs over one panel,

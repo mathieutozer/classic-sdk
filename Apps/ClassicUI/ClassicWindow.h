@@ -22,6 +22,11 @@ namespace ClassicUI {
 // Beige Link. ClassicWindow::processEvent returns false once it has.
 bool quitRequested();
 
+// Ask the app to quit from its own code, as its File > Quit would:
+// ClassicWindow::processEvent returns false from its next pass, so the app's
+// event loop ends and the app exits to the shell.
+void quit();
+
 class ClassicWindow {
 public:
     // Create window with specified size (centered on screen). procID is the
@@ -102,6 +107,14 @@ public:
 
     // Whether this window has been marked for closing
     bool shouldClose() const { return mShouldClose; }
+
+    // Close the window, as its close box would: fire its onClose handler
+    // (if any) and mark it shouldClose(). For the window the app's event loop
+    // is running, processEvent then returns false, the loop ends, and the
+    // window is disposed of on destruction. For a secondary window, onClose
+    // is where the app disposes of it (the existing contract). Idempotent: a
+    // second close is a no-op.
+    void close();
 
     // Window registry: maps native WindowPtrs to ClassicWindow instances
     // so multi-window event dispatch can find the right target.
