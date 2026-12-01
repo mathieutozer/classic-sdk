@@ -4,6 +4,13 @@ Versions follow the rules in AGENTS.md › Versions. A project pins the version 
 works with in its document (`"sdk": "0.2.0"`), and builds only with an SDK that
 satisfies it.
 
+## 0.4.2 (2026-12-01)
+
+- DatePicker's "today" is now this year on a Mac. `DateTimeRec.year` holds the
+  full year (1904-2040), but the picker added 1904 to it, so a picker the
+  document leaves undated opened on a year near 3930 and never marked today.
+  The preview's `GetTime` stub had the same mistake, which hid it there.
+
 ## 0.4.1 (2026-11-30)
 
 - `ClassicUI::quit()`, new in ClassicUI, asks the app to quit from its own

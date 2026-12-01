@@ -295,7 +295,7 @@ void DatePickerView::draw(const Rect& parentBounds) {
     {
         DateTimeRec now;
         GetTime(&now);
-        todayYear = now.year + 1904;
+        todayYear = now.year;  // DateTimeRec holds the full year (1904-2040)
         todayMonth = now.month;
         todayDay = now.day;
     }

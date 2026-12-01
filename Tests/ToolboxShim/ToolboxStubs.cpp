@@ -818,7 +818,8 @@ ULONGINT TickCount() {
 }
 void Delay(LONGINT, LONGINT*) {}
 
-// The current date and time as a DateTimeRec (Mac years since 1904).
+// The current date and time as a DateTimeRec, as SecondsToDate fills it:
+// the full year (1904-2040), not years since 1904.
 // Snapshot tests can pin it with ClassicPreviewSetDate; negative means real clock.
 static std::atomic<long long> gFixedDate{-1};
 extern "C" void ClassicPreviewSetDate(long long macSecondsSince1904) { gFixedDate.store(macSecondsSince1904); }
@@ -839,7 +840,7 @@ void GetTime(DateTimeRec* d) {
 #else
   tmv = *std::localtime(&now);
 #endif
-  d->year = INTEGER(tmv.tm_year + 1900 - 1904);
+  d->year = INTEGER(tmv.tm_year + 1900);
   d->month = INTEGER(tmv.tm_mon + 1);
   d->day = INTEGER(tmv.tm_mday);
   d->hour = INTEGER(tmv.tm_hour);

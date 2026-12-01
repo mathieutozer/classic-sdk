@@ -720,7 +720,7 @@ static ViewPtr readNode(CUIvReader& reader, unsigned short parentTypeTag) {
                 // The document leaves the date out: start at today.
                 DateTimeRec now;
                 GetTime(&now);
-                year = now.year + 1904;
+                year = now.year;  // DateTimeRec holds the full year (1904-2040)
                 month = now.month;
                 day = now.day;
             }
